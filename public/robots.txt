@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vazi-kuchnia-gruzinska.vercel.app/sitemap.xml

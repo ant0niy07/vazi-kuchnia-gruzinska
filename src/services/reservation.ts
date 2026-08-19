@@ -1,0 +1,5 @@
+import type {Lang} from '../data/menu';
+export type Reservation={name:string;phone:string;date:string;time:string;guests:number;wishes:string;channel:'whatsapp'|'instagram'};
+const labels={pl:['Prośba o rezerwację','Imię','Telefon','Data','Godzina','Liczba gości','Dodatkowe życzenia','Język źródłowy','Prośba oczekuje na potwierdzenie restauracji.'],en:['Reservation request','Name','Telephone','Date','Time','Guests','Additional wishes','Source language','This request awaits restaurant confirmation.'],ru:['Запрос на бронирование','Имя','Телефон','Дата','Время','Количество гостей','Дополнительные пожелания','Язык сообщения','Запрос ожидает подтверждения ресторана.']} as const;
+export function reservationMessage(r:Reservation,lang:Lang){const a=labels[lang];return `${a[0]} — VAZI Kuchnia Gruzińska\n${a[1]}: ${r.name}\n${a[2]}: ${r.phone}\n${a[3]}: ${r.date}\n${a[4]}: ${r.time}\n${a[5]}: ${r.guests}\n${a[6]}: ${r.wishes||'—'}\n${a[7]}: ${lang.toUpperCase()}\n\n${a[8]}`}
+export const whatsappReservationUrl=(message:string)=>`https://wa.me/48729534368?text=${encodeURIComponent(message)}`;
